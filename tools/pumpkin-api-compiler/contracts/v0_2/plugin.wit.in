@@ -28,10 +28,6 @@ world plugin {
     import statistics;
     /// Provides game rules definitions and queries.
     import game-rules;
-    /// Provides game event types.
-    import game-events;
-    /// Provides potion types.
-    import potions;
     /// Provides entity status / animation event types.
     import entity-statuses;
     /// Provides gametest framework for automated testing.

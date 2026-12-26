@@ -77,10 +77,9 @@ pub use wit::pumpkin::plugin::{
     display as display_wit, enchantments as enchantments_wit, entity,
     entity_statuses as entity_statuses_wit,
     entity_types::EntityType,
-    event as events_wit, game_events as game_events_wit, gui, i18n, inventory as inventory_wit,
-    ipc, item_stack, java_dialogs, java_packets, particles, permission, player,
-    potions as potions_wit, recipe as recipe_wit, scoreboard, screens as screens_wit, server,
-    statistics as statistics_wit, uuid, world,
+    event as events_wit, gui, i18n, inventory as inventory_wit, ipc, item_stack, java_dialogs,
+    java_packets, particles, permission, player, recipe as recipe_wit, scoreboard,
+    screens as screens_wit, server, statistics as statistics_wit, uuid, world,
 };
 
 // Convenience re-exports of commonly-used plugin types so plugin authors can
@@ -100,7 +99,6 @@ pub use enchantment::{
 pub use entity_statuses_wit::EntityStatus;
 pub use events::{EventAccessError, EventHandler, EventKind, EventRef};
 pub use ext::player::{PlayerCooldownExt, PlayerEnderChestExt};
-pub use game_events_wit::GameEvent;
 pub use host::game_rules::{GameRule, GameRuleValue};
 pub use host::world::{ChunkBuffer, GenerationPhase};
 pub use inventory::{Inventory, PlayerInventory};
@@ -112,7 +110,6 @@ pub use mobs::{
     WolfData, Zombie, ZombieData,
 };
 pub use persistent_data::PersistentDataHolder;
-pub use potions_wit::PotionType;
 pub use recipe::{
     CookingRecipeBuilder, Ingredient, RecipeCategory, RecipeError, RecipeManager,
     RegistrableRecipe, ShapedRecipeBuilder, ShapelessRecipeBuilder,

@@ -5,12 +5,10 @@ pub mod data_component;
 pub mod enchantment;
 pub mod entity_status;
 pub mod entity_type;
-pub mod game_event;
 pub mod game_rules;
 mod packet_mapping;
 mod packets;
 pub mod particle;
-pub mod potion;
 pub mod screen;
 pub mod sound;
 pub mod statistic;
@@ -69,8 +67,6 @@ pub fn main() -> Result<(), Box<dyn std::error::Error>> {
         (screen::build, "screens.wit"),
         (statistic::build, "statistics.wit"),
         (game_rules::build, "game-rules.wit"),
-        (game_event::build, "game-events.wit"),
-        (potion::build, "potions.wit"),
         (entity_status::build, "entity-statuses.wit"),
     ];
 
