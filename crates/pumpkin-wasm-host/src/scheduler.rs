@@ -209,11 +209,28 @@ impl TaskScheduler {
                 .push(task);
         }
     }
+
+    /// Removes cancelled-task ids that no longer correspond to any pending task,
+    /// preventing the cancelled set from growing without bound for tasks that
+    /// were cancelled before ever becoming due.
+    pub fn reap_cancelled(&self) {
+        let tasks = self
+            .tasks
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let live: HashSet<TaskId> = tasks.iter().map(|task| task.id).collect();
+        let mut cancelled = self
+            .cancelled_tasks
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        cancelled.retain(|id| live.contains(id));
+    }
 }
 
 /// Runs the plugin tasks that are due on this tick.
 pub fn tick(scheduler: &TaskScheduler, server: &Arc<Server>) {
     let current_tick = server.tick_count.load(AtomicOrdering::Relaxed) as u64;
+    scheduler.reap_cancelled();
     for task in scheduler.take_due_tasks(current_tick) {
         run_task(server, &task);
         scheduler.reschedule(task, current_tick);

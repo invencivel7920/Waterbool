@@ -28,3 +28,23 @@ workspace = true
 [[example]]
 name = "sdk_helpers"
 crate-type = ["cdylib"]
+
+[[example]]
+name = "chat_filter"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "custom_command"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "scheduler_demo"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "inventory"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "persistent_data"
+crate-type = ["cdylib"]

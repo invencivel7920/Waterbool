@@ -144,6 +144,7 @@ impl Context {
 
     /// Returns the path to the plugin's private data folder.
     #[must_use]
+    #[api]
     pub fn get_data_folder(&self) -> String {
         self.0.data_folder.clone()
     }

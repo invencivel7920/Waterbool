@@ -1,11 +1,4 @@
 macro_rules! sdk_exports {
-    (types attributes) => {
-        pub use $crate::host::attributes:: { Attribute, ModifierOperation,
-        AttributeModifier };
-    };
-    (attributes) => {
-        sdk_exports!(types attributes);
-    };
     (types common) => {
         pub use $crate::host::common:: { RawTextComponent, Position,
         InexpressibleHostType, NbtEntry, NbtTag, NbtTree, BlockPos, Hand, GameMode,
@@ -26,6 +19,19 @@ macro_rules! sdk_exports {
     };
     (advancement) => {
         sdk_exports!(types advancement);
+    };
+    (types attributes) => {
+        pub use $crate::host::attributes:: { Attribute, ModifierOperation,
+        AttributeModifier };
+    };
+    (attributes) => {
+        sdk_exports!(types attributes);
+    };
+    (types biomes) => {
+        pub use $crate::host::biomes:: { Biome };
+    };
+    (biomes) => {
+        sdk_exports!(types biomes);
     };
     (types data_components) => {
         pub use $crate::host::data_components:: { DataComponent };
@@ -142,12 +148,6 @@ macro_rules! sdk_exports {
     (uuid) => {
         sdk_exports!(types uuid); pub use $crate::host::uuid:: { generate, parse,
         to_string };
-    };
-    (types biomes) => {
-        pub use $crate::host::biomes:: { Biome };
-    };
-    (biomes) => {
-        sdk_exports!(types biomes);
     };
     (types entity_types) => {
         pub use $crate::host::entity_types:: { EntityType };
@@ -552,18 +552,6 @@ macro_rules! sdk_exports {
     (scheduler) => {
         sdk_exports!(types scheduler); pub use $crate::host::scheduler:: {
         schedule_delayed_task, schedule_repeating_task, cancel_task };
-    };
-    (types game_events) => {
-        pub use $crate::host::game_events:: { GameEvent };
-    };
-    (game_events) => {
-        sdk_exports!(types game_events);
-    };
-    (types potions) => {
-        pub use $crate::host::potions:: { PotionType };
-    };
-    (potions) => {
-        sdk_exports!(types potions);
     };
     (types gametest) => {
         pub use $crate::host::gametest:: { Direction, GameMode, BlockPermutation,
