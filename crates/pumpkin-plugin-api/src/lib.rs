@@ -150,6 +150,10 @@ pub use host::{
     world::Entity,
 };
 
+// Re-exported for backward compatibility with plugins written against the
+// v0.2 release SDK, where these were named from the crate root.
+pub use host::game_rules::{GameRule, GameRuleValue};
+
 /// The result type used by plugin callbacks
 pub type Result<T, E = String> = core::result::Result<T, E>;
 
