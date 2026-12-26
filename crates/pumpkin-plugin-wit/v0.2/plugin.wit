@@ -18,15 +18,31 @@ world plugin {
     /// Provides entity attribute types and modifiers.
     import attributes;
     import advancement;
+    /// Provides biome type definitions.
+    import biomes;
     import block-entity;
     import boss-bar;
     import command;
     import common;
     import context;
+    /// Provides damage types.
+    import damage-types;
     import datapack;
+    /// Provides item data component types.
+    import data-components;
     import display;
     import entity;
+    /// Provides entity status / animation event types.
+    import entity-statuses;
+    /// Provides entity type definitions.
+    import entity-types;
+    /// Provides custom enchantment registration and management.
+    import enchantments;
     import forms;
+    /// Provides game rules definitions and queries.
+    import game-rules;
+    /// Provides gametest framework for automated testing.
+    import gametest;
     import gui;
     import i18n;
     import inventory;
@@ -34,30 +50,25 @@ world plugin {
     import item-stack;
     import java-dialogs;
     import logging;
+    /// Provides player permission types.
     import permission;
+    /// Provides particle type definitions.
+    import particles;
     import player;
     import recipe;
     import scheduler;
     import scoreboard;
+    /// Provides screen / window types for GUIs and containers.
+    import screens;
     import server;
+    /// Provides sound category and sound type definitions.
+    import sounds;
+    /// Provides player statistics categories and types.
+    import statistics;
     import status-effect;
     import text;
     import uuid;
     import %world;
-    /// Provides custom enchantment registration and management.
-    import enchantments;
-    /// Provides damage types.
-    import damage-types;
-    /// Provides screen / window types for GUIs and containers.
-    import screens;
-    /// Provides player statistics categories and types.
-    import statistics;
-    /// Provides game rules definitions and queries.
-    import game-rules;
-    /// Provides entity status / animation event types.
-    import entity-statuses;
-    /// Provides gametest framework for automated testing.
-    import gametest;
 
     // --- Plugin-provided exports ---
 

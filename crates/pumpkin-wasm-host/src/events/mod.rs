@@ -68,8 +68,7 @@ fn take_event_resource<T: crate::state::FromResource>(
     if !resource.owned() {
         return Err(wasmtime::Error::msg("expected an owned event resource"));
     }
-    // ResourceTable::delete removes the entry before checking its type.
-    state.get(&resource)?;
+    // ResourceTable::take validates the resource type before removing it.
     state.take(resource)
 }
 
@@ -282,7 +281,12 @@ pub trait ToFromWasmEvent {
 }
 
 pub(super) fn to_wasm_block_name(block: &'static Block) -> String {
-    format!("minecraft:{}", block.name)
+    let name = block.name;
+    if name.starts_with("minecraft:") {
+        name.to_owned()
+    } else {
+        format!("minecraft:{name}")
+    }
 }
 
 pub(super) fn from_wasm_block_name(block_name: &str) -> &'static Block {
@@ -291,7 +295,12 @@ pub(super) fn from_wasm_block_name(block_name: &str) -> &'static Block {
 }
 
 pub(super) fn to_wasm_entity_type(entity_type: &'static EntityType) -> String {
-    format!("minecraft:{}", entity_type.resource_name)
+    let name = entity_type.resource_name;
+    if name.starts_with("minecraft:") {
+        name.to_owned()
+    } else {
+        format!("minecraft:{name}")
+    }
 }
 
 pub(super) fn from_wasm_entity_type(entity_type: &str) -> &'static EntityType {

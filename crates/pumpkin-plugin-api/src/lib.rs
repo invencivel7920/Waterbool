@@ -73,19 +73,17 @@ pub use wit::pumpkin::plugin::{
     advancement as advancement_wit, bedrock_packets, block_entity, boss_bar,
     command as command_wit, common,
     context::{self, MarketplaceMetadata},
-    damage_types as damage_types_wit, data_components, datapack as datapack_wit,
-    display as display_wit, enchantments as enchantments_wit, entity,
-    entity_statuses as entity_statuses_wit,
+    data_components, datapack as datapack_wit, display as display_wit,
+    enchantments as enchantments_wit, entity,
     entity_types::EntityType,
     event as events_wit, gui, i18n, inventory as inventory_wit, ipc, item_stack, java_dialogs,
-    java_packets, particles, permission, player, recipe as recipe_wit, scoreboard,
-    screens as screens_wit, server, statistics as statistics_wit, uuid, world,
+    java_packets, particles, permission, player, recipe as recipe_wit, scoreboard, server, uuid,
+    world,
 };
 
 // Convenience re-exports of commonly-used plugin types so plugin authors can
 // name them directly (e.g. build an `ItemStack` for a GUI or `/give`).
 pub use block::{BlockStateTypeExt, BlockTypeExt, IntoBlockKey};
-pub use damage_types_wit::DamageType;
 pub use datapack::{DatapackInfo, DatapackManager, EnablePosition};
 pub use display::{
     BillboardMode, BlockDisplayEntity, DisplayEntity, DisplayEntityExt, DisplayTransformation,
@@ -96,10 +94,8 @@ pub use enchantment::{
     AttributeModifierSlot, CustomEnchantment, CustomEnchantmentValue, Enchantment,
     EnchantmentBuilder, EnchantmentError, EnchantmentManager, RegistrableEnchantment,
 };
-pub use entity_statuses_wit::EntityStatus;
 pub use events::{EventAccessError, EventHandler, EventKind, EventRef};
 pub use ext::player::{PlayerCooldownExt, PlayerEnderChestExt};
-pub use host::game_rules::{GameRule, GameRuleValue};
 pub use host::world::{ChunkBuffer, GenerationPhase};
 pub use inventory::{Inventory, PlayerInventory};
 pub use item::{IntoItemKey, ItemStackExt};
@@ -114,8 +110,6 @@ pub use recipe::{
     CookingRecipeBuilder, Ingredient, RecipeCategory, RecipeError, RecipeManager,
     RegistrableRecipe, ShapedRecipeBuilder, ShapelessRecipeBuilder,
 };
-pub use screens_wit::Screen;
-pub use statistics_wit::{CustomStatistic, StatisticCategory};
 pub use team::{PlayerTeamExt, ScoreboardTeamExt, Team, TeamSettingsBuilder};
 pub use wit::pumpkin::plugin::attributes::{Attribute, AttributeModifier, ModifierOperation};
 pub use wit::pumpkin::plugin::item_stack::{ItemAttributeModifier, ItemStack};
